@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Balance Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    .box {
+      background: #fff;
+      padding: 20px;
+      margin: 10px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin: 8px 0 4px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      background: #e9f7ef;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Balance Calculator</h2>
+  <div class="box">
+    <label>INITIAL BALANCE</label>
+    <input type="number" id="initial" placeholder="Enter Initial Balance">
+
+    <label>BALANCE OF GCASH</label>
+    <input type="number" id="gcash" placeholder="Enter Balance of GCash">
+
+    <label>BORROWED AMOUNT</label>
+    <input type="number" id="borrowed" placeholder="Enter Borrowed Amount">
+
+    <label>ONHAND</label>
+    <input type="number" id="onhand" placeholder="Enter Onhand Amount">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      let initial = parseFloat(document.getElementById("initial").value) || 0;
+      let gcash = parseFloat(document.getElementById("gcash").value) || 0;
+      let borrowed = parseFloat(document.getElementById("borrowed").value) || 0;
+      let onhand = parseFloat(document.getElementById("onhand").value) || 0;
+
+      // 1. Borrow and Onhand
+      let borrowOnhand = borrowed + onhand;
+
+      // 2. Lackings to Become
+      let lackings = initial - gcash; 
+
+      // 3. Total Commission (always positive, whole number)
+      let totalCommission = Math.abs(borrowOnhand - lackings);
+
+      document.getElementById("output").innerHTML = `
+        <p>BORROW AND ONHAND: <strong>${borrowOnhand}</strong></p>
+        <p>LACKINGS TO BECOME (Initial ${initial} vs GCash ${gcash}): 
+           <strong>${lackings}</strong></p>
+        <p>TOTAL COMMISSION: <strong>${totalCommission}</strong></p>
+      `;
+    }
+  </script>
+</body>
+</html>
